@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precios - Euforia Turismo y Aventuras</title>
+    <link rel="stylesheet" href="css/precios.css">
+    <link rel="stylesheet" href="css/turismo.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="turismo.html" class="logo">
+               <img src="imagenes/images.png" width="30" height="30" alt="Euforia-Turismo y Aventuras">Euforia-Turismo y Aventuras
+            </a>
+            <nav class="main-nav" aria-label="Navegación Principal">
+                <ul class="main-nav" aria-label="Navegación Principal">
+                    <li><a href="turismo.html">Inicio</a></li> <!-- mega menu -->
+                    <li>
+                        <a href="destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <div class="mega-menu" aria-label="Submenú de Destinos">
+                            <div class="mega-menu-column">
+                                <h3>Por Categoría</h3>
+                                <ul>
+                                    <li><a href="destinos.html#playa">Sol y Playa</a></li>
+                                    <li><a href="destinos.html#naturaleza">Naturaleza</a></li>
+                                    <li><a href="destinos.html#cultural">Cultural</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Regiones</h3>
+                                <ul>
+                                    <li><a href="#">Europa Clásica</a></li>
+                                    <li><a href="#">América Latina</a></li>
+                                    <li><a href="#">Sudeste Asiático</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="agencias.html">Agencias</a></li>
+                    <li><a href="precios.html">Precios</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+              <div class="theme-switch-wrapper"> <!-- switch de modo oscuro -->
+                <label class="theme-switch" for="checkbox-theme" aria-label="Cambiar modo oscuro">
+                    <input type="checkbox" id="checkbox-theme" />
+                    <div class="slider"></div>
+                </label>
+            </div>
+
+        </div>
+    </header>
+    <main>
+        <section class="pricing-header"> <!--Envuelve la tabla para aplicar estilos, Permite separar diseño del contenido-->
+            <h1>Comparador de Destinos</h1>
+            <p>Conoce nuestras tarifas y los increíbles beneficios que incluye cada paquete. Pasa el cursor sobre la tabla y los destacables para saber más.</p>
+        </section>
+
+        <section class="pricing-container">
+            <table class="highlight-table"> <!-- Permite comparar paquetes fácilmente Usa estructura semántica correcta-->
+                <thead>
+                    <tr>
+                        <th>Paquete</th>
+                        <th>Destinos</th>
+                        <th>Alojamiento</th>
+                        <th>Extras Info</th>
+                        <th>Inversión</th>
+                        <th>Reserva</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Básico</strong></td>
+                        <td>Sudamérica</td>
+                        <td>3 Estrellas</td>
+                        <td>
+                            <span class="tooltip" tabindex="0">Asistencia Básica <!--Permite comparar paquetes fácilmente Usa estructura semántica correcta  -->
+                                <span class="tooltip-text">Incluye seguro médico básico válido por 30 días en el continente.</span> <!--Texto oculto que aparece al interactuar Explica beneficios del paquete-->
+                            </span>
+                        </td>
+                        <td>$800 USD</td>
+                        <td><button class="book-btn">Elegir</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Standard Tour</strong></td>
+                        <td>Europa Clásica</td>
+                        <td>4 Estrellas</td>
+                        <td>
+                            <span class="tooltip" tabindex="0">Visitas Guiadas
+                                <span class="tooltip-text">Incluye entradas sin fila a museos seleccionados y guías en español.</span>
+                            </span>
+                        </td>
+                        <td>$1,500 USD</td>
+                        <td><button class="book-btn">Elegir</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Premium VIP</strong></td>
+                        <td>Asia / Maldivas</td>
+                        <td>Resort 5 Estrellas</td>
+                        <td>
+                            <span class="tooltip" tabindex="0">All Inclusive Extra
+                                <span class="tooltip-text">Transporte privado, comidas gourmet y SPA con acceso ilimitado.</span>
+                            </span>
+                        </td>
+                        <td>$3,200 USD</td>
+                        <td><button class="book-btn">Elegir</button></td> <!--Invita al usuario a seleccionar un paquete-->
+                    </tr>
+                    <tr>
+                        <td><strong>Aventura Xtreme</strong></td>
+                        <td>Patagonia</td>
+                        <td>Glamping Lodge</td>
+                        <td>
+                            <span class="tooltip" tabindex="0">Equipo Incluido
+                                <span class="tooltip-text">Proporcionamos indumentaria técnica, carpas y guías de montaña certificados.</span>
+                            </span>
+                        </td>
+                        <td>$1,200 USD</td>
+                        <td><button class="book-btn">Elegir</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+     <footer class="main-footer">
+        <div class="footer-bottom" style="text-align: center; padding: 20px;">
+            <p>&copy; 2026 Euforia Turismo y Aventuras.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('checkbox-theme');
+        themeToggle.addEventListener('change', (e) => {
+            if (e.target.checked) document.body.classList.add('dark-mode');
+            else document.body.classList.remove('dark-mode');
+        });
+    </script>
+</body>
+</html>

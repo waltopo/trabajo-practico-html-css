@@ -1,0 +1,221 @@
+/* BLOG PAGE SPECIFIC STYLES */
+
+.blog-header {
+  padding: calc(var(--spacing-xl) + 80px) var(--spacing-lg) var(--spacing-lg);
+  text-align: center;
+  background-color: var(--surface-color);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.blog-header h1 {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-main);
+}
+
+/* Contenedor de botones de filtrado */
+.tags-filter {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+/* Oculta los radio butones */
+.tags-filter input[type="radio"] {
+  display: none;
+}
+/* Estilo de botones (labels) */
+.tags-filter label {
+  cursor: pointer;
+  padding: 5px 15px;
+  border: 1px solid var(--text-muted);
+  border-radius: 20px;
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+/* Botón activo según el radio seleccionado */
+#tag-todos:checked ~ .tags-filter label[for="tag-todos"],
+#tag-tips:checked ~ .tags-filter label[for="tag-tips"],
+#tag-rutas:checked ~ .tags-filter label[for="tag-rutas"],
+#tag-cultura:checked ~ .tags-filter label[for="tag-cultura"] {
+  background-color: var(--text-main);
+  color: var(--bg-color);
+  border-color: var(--text-main);
+}
+
+/* Layout principal estilo diario/revista */
+.newspaper-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  max-width: var(--max-width);
+  margin: var(--spacing-xl) auto;
+  padding: 0 var(--spacing-lg);
+}
+/* Contenedor de cada artículo */
+.article-card {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--spacing-md);
+}
+/* Imagen con efecto visual */
+.article-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: var(--spacing-sm);
+  filter: grayscale(80%);
+  transition: filter 0.3s;
+}
+/* Efecto visual al pasar el mouse */
+.article-card:hover img {
+  filter: grayscale(0%);
+}
+
+.article-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin-bottom: var(--spacing-sm);
+  text-align: left;
+}
+
+.article-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.article-meta {
+  margin-top: var(--spacing-sm);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* Artículo principal destacado */
+.featured {
+  grid-column: span 8;
+  border-right: 1px solid var(--border-color);
+  padding-right: 20px;
+  border-bottom: none;
+}
+
+.featured img {
+  height: 400px;
+}
+
+.featured h2 {
+  font-size: 2.5rem;
+}
+/* Artículos secundarios */
+.side-item {
+  grid-column: span 4;
+}
+/* Artículos inferiores */
+.bottom-item {
+  grid-column: span 4;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .featured, .side-item, .bottom-item {
+    grid-column: span 12;
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+/* Animación al aparecer en pantalla */
+@supports (animation-timeline: view()) { /*Elementos aparecen con animación al hacer scroll*/
+  .scroll-reveal {
+    animation: revealEffect linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+
+  @keyframes revealEffect {
+    from {
+      opacity: 0;
+      transform: translateY(100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* Fallback if unsupported (handled by standard CSS doing nothing, element stays visible) */
+
+/* Oculta artículos que no coinciden con el filtro */
+#tag-tips:checked ~ .newspaper-grid .article-card:not([data-tag="tips"]),
+#tag-rutas:checked ~ .newspaper-grid .article-card:not([data-tag="rutas"]),
+#tag-cultura:checked ~ .newspaper-grid .article-card:not([data-tag="cultura"]) {
+  display: none !important;
+}
+
+
+/* Contenedor de comentarios */
+.comments-section {
+  max-width: 800px;
+  margin: var(--spacing-xl) auto;
+  padding: var(--spacing-lg);
+  background-color: var(--surface-color);
+  border-radius: 8px;
+}
+/* Cada comentario */
+.comment {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Avatar generado sin imágenes */
+.css-avatar {
+  min-width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Fondo con gradiente circular */
+.css-avatar::before {
+  content: '';
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  border-radius: 50%;
+  z-index: -1;
+  background: conic-gradient(from 45deg, #FF6B6B, #FF8E53, #FF6B6B);
+}
+/* Variantes de color */
+.avatar-blue::before {
+  background: conic-gradient(from 180deg, #4facfe, #00f2fe, #4facfe);
+}
+
+.avatar-green::before {
+  background: conic-gradient(from 90deg, #43e97b, #38f9d7, #43e97b);
+}
+
+.comment-content h4 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.comment-content p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

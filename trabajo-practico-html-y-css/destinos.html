@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinos - Euforia Turismo y Aventuras</title>
+    <link rel="stylesheet" href="css/turismo.css">
+    <link rel="stylesheet" href="css/destinos.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="turismo.html" class="logo">
+               <img src="imagenes/images.png" width="30" height="30" alt="Euforia-Turismo y Aventuras">Euforia-Turismo y Aventuras
+            </a>
+            <nav class="main-nav" aria-label="Navegación Principal">
+                <ul class="main-nav" aria-label="Navegación Principal">
+                    <li><a href="turismo.html">Inicio</a></li> <!-- mega menu -->
+                    <li>
+                        <a href="destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <div class="mega-menu" aria-label="Submenú de Destinos">
+                            <div class="mega-menu-column">
+                                <h3>Por Categoría</h3>
+                                <ul>
+                                    <li><a href="destinos.html#playa">Sol y Playa</a></li>
+                                    <li><a href="destinos.html#naturaleza">Naturaleza</a></li>
+                                    <li><a href="destinos.html#cultural">Cultural</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Regiones</h3>
+                                <ul>
+                                    <li><a href="#">Europa Clásica</a></li>
+                                    <li><a href="#">América Latina</a></li>
+                                    <li><a href="#">Sudeste Asiático</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="agencias.html">Agencias</a></li>
+                    <li><a href="precios.html">Precios</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+              <div class="theme-switch-wrapper"> <!-- switch de modo oscuro -->
+                <label class="theme-switch" for="checkbox-theme" aria-label="Cambiar modo oscuro">
+                    <input type="checkbox" id="checkbox-theme" />
+                    <div class="slider"></div>
+                </label>
+            </div>
+
+        </div>
+    </header>
+    <main>
+        <section class="destinations-header">
+            <h1>Explora Nuestros Destinos</h1>
+            <p>Encuentra el escape perfecto filtrando por tus preferencias. Nuestra curaduría te asegura experiencias inolvidables en cualquier parte del mundo.</p>
+        </section>
+
+
+        <section class="filter-container">
+            
+            <!-- Filtros de Categoría -->
+            <input type="radio" name="dest-filter" id="filter-all" class="filter-radio" checked>
+            <input type="radio" name="dest-filter" id="filter-playa" class="filter-radio">
+            <input type="radio" name="dest-filter" id="filter-naturaleza" class="filter-radio">
+            <input type="radio" name="dest-filter" id="filter-cultural" class="filter-radio">
+
+            <div class="filter-controls">
+                <label for="filter-all" class="filter-btn label-all">Todos</label> <!-- El filtro "Todos" muestra todos los destinos -->
+                <label for="filter-playa" class="filter-btn label-playa">Sol y Playa</label>
+                <label for="filter-naturaleza" class="filter-btn label-naturaleza">Naturaleza</label>
+                <label for="filter-cultural" class="filter-btn label-cultural">Cultural</label>
+            </div>
+
+          <!--Contenedor de tarjetas tipo Pinterest -->
+            <div class="masonry-gallery">
+                
+      
+                <article class="masonry-item masonry-tall" data-category="playa">
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=600&q=80" alt="Islas Maldivas">
+                    <div class="masonry-overlay">
+                        <h3>Islas Maldivas</h3>
+                        <p>Relax total en playas de arena blanca</p>
+                    </div>
+                </article>
+
+                <!-- Cultural: Roma -->
+                <article class="masonry-item masonry-wide" data-category="cultural">
+                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80" alt="Roma, Italia">
+                    <div class="masonry-overlay">
+                        <h3>Roma, Italia</h3>
+                        <p>Historia ancestral en cada rincón</p>
+                    </div>
+                </article>
+
+                <!-- Naturaleza: Patagonia -->
+                <article class="masonry-item masonry-short" data-category="naturaleza">
+                    <img src="https://images.unsplash.com/photo-1574880572702-8a9d1d37449a?auto=format&fit=crop&w=600&q=80" alt="Patagonia, Argentina">
+                    <div class="masonry-overlay">
+                        <h3>Patagonia, Sur</h3>
+                        <p>Montañas y glaciares imponentes</p>
+                    </div>
+                </article>
+
+                <!-- Cultural: Chichen Itza -->
+                <article class="masonry-item masonry-short" data-category="cultural">
+                    <img src="https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=600&q=80" alt="Chichen Itzá">
+                    <div class="masonry-overlay">
+                        <h3>Chichén Itzá</h3>
+                        <p>Ruinas mayas llenas de misterio</p>
+                    </div>
+                </article>
+
+                <!-- Naturaleza: Selva Amazonica -->
+                <article class="masonry-item masonry-tall" data-category="naturaleza">
+                    <img src="https://images.unsplash.com/photo-1445583934509-4039ccfc0be0?auto=format&fit=crop&w=600&q=80" alt="Selva">
+                    <div class="masonry-overlay">
+                        <h3>Amazonia</h3>
+                        <p>La mayor biodiversidad del planeta</p>
+                    </div>
+                </article>
+
+                 <!-- Playa: Bora Bora -->
+                 <article class="masonry-item masonry-short" data-category="playa">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Bora Bora">
+                    <div class="masonry-overlay">
+                        <h3>Bora Bora</h3>
+                        <p>Aguas cristalinas y corales</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Responsive Table: Destinos & Precios Base -->
+        <section class="pricing-table-container">
+            <h2>Tabla Comparativa Destacada</h2>
+            <table class="responsive-table"> <!--muestra informacion estructurada-->
+                <thead> <!-- define los titulos de las columnas -->
+                    <tr>
+                        <th>Destino</th>
+                        <th>Categoría</th>
+                        <th>Duración</th>
+                        <th>Precio Base</th>
+                    </tr>
+                </thead>
+                <tbody> <!-- contiene las filas de datos -->
+                    <tr>
+                        <td data-label="Destino">Islas Maldivas</td> <!-- permite mostrar la información en dispositivos móviles -->
+                        <td data-label="Categoría">Sol y Playa</td>
+                        <td data-label="Duración">7 Días / 6 Noches</td>
+                        <td data-label="Precio Base">$1,200 USD</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Destino">Roma, Italia</td>
+                        <td data-label="Categoría">Cultural</td>
+                        <td data-label="Duración">10 Días / 9 Noches</td>
+                        <td data-label="Precio Base">$850 USD</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Destino">Patagonia</td>
+                        <td data-label="Categoría">Naturaleza</td>
+                        <td data-label="Duración">5 Días / 4 Noches</td>
+                        <td data-label="Precio Base">$600 USD</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Destino">Bora Bora</td>
+                        <td data-label="Categoría">Sol y Playa</td>
+                        <td data-label="Duración">14 Días / 13 Noches</td>
+                        <td data-label="Precio Base">$2,500 USD</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+<footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Acerca de Nosotros</h3>
+                <p>2026 Euforia Turismo y Aventuras es tu pasaporte al mundo. Hacemos que viajar sea fácil, accesible e inolvidable.</p>
+                <div class="social-links" style="margin-top: 20px;">
+                    <a href="#" class="social-link" aria-label="Facebook">Fb</a>
+                    <a href="#" class="social-link" aria-label="Instagram">Ig</a>
+                    <a href="#" class="social-link" aria-label="Twitter">Tw</a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>2026 Euforia Turismo y Aventuras</h3>
+                <p>Suscríbete para recibir ofertas y novedades exclusivas.</p>
+                <form action="#" class="newsletter-form">
+                    <input type="email" placeholder="Tu correo electrónico" required aria-label="Email">
+                    <button type="submit">Suscribir</button>
+                </form>
+            </div>
+
+            <div class="footer-col">
+                <h3>Nuestra Ubicación</h3>
+                <div class="map-container">
+                    <!-- OSM via iframe as example -->
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-65.29%2C-24.18%2C-65.27%2C-24.16&amp;layer=mapnik&amp;marker=-24.17%2C-65.28" 
+                        title="Mapa de ubicación">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Euforia Turismo y Aventuras. Todos los derechos reservados. Proyecto APU 2008.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JS Mínimo solo para el Dark Mode en todo el body
+        const themeToggle = document.getElementById('checkbox-theme');
+        themeToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        });
+    </script>
+</body>
+</html>

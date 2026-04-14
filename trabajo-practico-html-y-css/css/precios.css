@@ -1,0 +1,178 @@
+/* PRICING PAGE SPECIFIC STYLES */
+
+.pricing-header {
+  padding: calc(var(--spacing-xl) + 80px) var(--spacing-lg) var(--spacing-lg);
+  text-align: center;
+  background-color: var(--bg-color);
+}
+
+.pricing-header h1 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+}
+/*Limita el ancho (max-width)
+Centra el contenido
+overflow-x: auto → muy importante*/
+.pricing-container {
+  max-width: var(--max-width);
+  margin: var(--spacing-xl) auto;
+  padding: 0 var(--spacing-lg);
+  overflow-x: auto;
+}
+
+/*Posición relativa → base para el tooltip
+Cursor help → indica que hay información extra
+Subrayado punteado → señal visual*/
+.tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 2px dotted var(--primary);
+  cursor: help;
+  color: var(--secondary);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+/*Está oculto inicialmente:
+visibility: hidden
+opacity: 0
+Posicionado encima (bottom: 125%)
+Tiene animación de entrada*/
+.tooltip .tooltip-text {
+  visibility: hidden;
+  width: 220px;
+  background-color: var(--text-main);
+  color: var(--bg-color);
+  text-align: center;
+  border-radius: 8px;
+  padding: 12px;
+  position: absolute;
+  z-index: 100;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px) scale(0.95);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  font-size: 0.9rem;
+  font-weight: normal;
+  line-height: 1.4;
+}
+/*Crea el triángulo con bordes
+Apunta hacia el elemento*/
+.tooltip .tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: var(--text-main) transparent transparent transparent;
+}
+/*Pasás el mouse
+Usás teclado (accesibilidad)*/
+.tooltip:hover .tooltip-text,
+.tooltip:focus .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/*Bordes redondeados
+Sombra suave
+border-collapse: collapse → limpia los bordes*/
+.highlight-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+/*Fondo oscuro
+Texto claro
+Tipografía destacada*/
+.highlight-table th, 
+.highlight-table td {
+  padding: 1.5rem var(--spacing-md);
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.highlight-table th {
+  background-color: var(--text-main);
+  color: var(--bg-color);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.highlight-table td {
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* The magic hover effect on rows */
+.highlight-table tbody tr {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform, background-color;
+}
+/*Cambia fondo a color principal
+Escala (transform: scale(1.02))
+Agrega sombra
+Se superpone (z-index)*/
+.highlight-table tbody tr:hover {
+  background-color: var(--primary);
+  color: white;
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(var(--primary), 0.4);
+  position: relative;
+  z-index: 10;
+  border-radius: 8px; 
+}
+/*Evita problemas de contraste*/
+.highlight-table tbody tr:hover td {
+  color: white;
+  border-color: transparent; 
+}
+
+/*Evita líneas raras entre filas*/
+.highlight-table tbody tr:hover + tr td {
+  border-top-color: transparent;
+}
+/*Todo se adapta al nuevo fondo
+Mantiene coherencia visual*/
+.highlight-table tbody tr:hover .tooltip {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.highlight-table tbody tr:hover .tooltip .tooltip-text {
+  /* Tooltip keeps its own colors, maybe tweak if needed */
+  background-color: white;
+  color: var(--primary);
+}
+
+.highlight-table tbody tr:hover .tooltip .tooltip-text::after {
+  border-color: white transparent transparent transparent;
+}
+
+/* Botón redondeado
+Color secundario
+Transición suave */
+.book-btn {
+  padding: 0.6rem 1.5rem;
+  background-color: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+/*Fondo blanco
+Texto color principal*/
+.highlight-table tbody tr:hover .book-btn {
+  background-color: white;
+  color: var(--primary);
+}

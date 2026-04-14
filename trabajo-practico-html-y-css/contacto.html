@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Euforia Turismo y Aventuras</title>
+    <link rel="stylesheet" href="css/turismo.css">
+    <link rel="stylesheet" href="css/contacto.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="turismo.html" class="logo">
+               <img src="imagenes/images.png" width="30" height="30" alt="Euforia-Turismo y Aventuras">Euforia-Turismo y Aventuras
+            </a>
+            <nav class="main-nav" aria-label="Navegación Principal">
+                <ul class="main-nav" aria-label="Navegación Principal">
+                    <li><a href="turismo.html">Inicio</a></li> <!-- mega menu -->
+                    <li>
+                        <a href="destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <div class="mega-menu" aria-label="Submenú de Destinos">
+                            <div class="mega-menu-column">
+                                <h3>Por Categoría</h3>
+                                <ul>
+                                    <li><a href="destinos.html#playa">Sol y Playa</a></li>
+                                    <li><a href="destinos.html#naturaleza">Naturaleza</a></li>
+                                    <li><a href="destinos.html#cultural">Cultural</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Regiones</h3>
+                                <ul>
+                                    <li><a href="#">Europa Clásica</a></li>
+                                    <li><a href="#">América Latina</a></li>
+                                    <li><a href="#">Sudeste Asiático</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="agencias.html">Agencias</a></li>
+                    <li><a href="precios.html">Precios</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+              <div class="theme-switch-wrapper"> <!-- switch de modo oscuro -->
+                <label class="theme-switch" for="checkbox-theme" aria-label="Cambiar modo oscuro">
+                    <input type="checkbox" id="checkbox-theme" />
+                    <div class="slider"></div>
+                </label>
+            </div>
+
+        </div>
+    </header>
+    <main>
+        
+        <!-- aparece al enviar el formulario -->
+        <div id="success-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h3>¡Mensaje Enviado!</h3>
+                <p>Hemos recibido tus datos con éxito. Nuestro equipo se pondrá en contacto contigo en breve.</p>
+                <a href="contacto.html" class="modal-close">Aceptar</a> /* cierra el modal al volver a la misma página */
+            </div>
+        </div>
+
+        <section class="contact-section"> <!-- sección principal de contacto con formulario -->
+            <h1>Hablemos de tu Próximo Destino</h1>
+            <p>Rellena el formulario asegurándote de colocar datos reales. El formulario validará tus datos visualmente antes de enviar.</p>
+
+            <!-- Form. Action goes to the section ID to trigger the CSS modal popup -->
+            <form action="#success-modal" class="advanced-form"> <!-- al enviar, activa el modal de éxito -->
+                
+                <div class="form-group">
+                    <label for="fname">Nombre Completo</label>
+                    <!-- required obligatorio, pattern solo letras y espacios -->
+                    <input type="text" id="fname" placeholder=" " required pattern="[a-zA-Z\s]{3,50}" title="Debe contener solo letras y ser mayor a 3 caracteres.">
+                    <span class="error-msg">Por favor, usa solo letras.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label> <!-- validación de formato de email -->
+                    <input type="email" id="email" placeholder=" " required>
+                    <span class="error-msg">Formato de correo inválido.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Teléfono (opcional)</label>
+                    <input type="tel" id="phone" placeholder=" " pattern="[0-9]{8,15}"> <!-- solo números, entre 8 y 15 dígitos -->
+                    <span class="error-msg">Debe contener solo números.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Presupuesto Estimado</label>
+                    <select id="budget" required> <!-- lista desplegable olbigatoria -->
+                        <option value="" disabled selected>Selecciona un rango</option> <!--opción por defecto no seleccionable -->
+                        <option value="low">Menos de $1,000 USD</option>
+                        <option value="mid">$1,000 - $3,000 USD</option>
+                        <option value="high">Más de $3,000 USD</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="message">Mensaje / Detalles Adicionales</label>
+                    <textarea id="message" placeholder=" " required minlength="10"></textarea>  <!--minimo 10c aracteres-->
+                    <span class="error-msg">El mensaje debe tener al menos 10 caracteres.</span> <!--mensaje de erros -->
+
+                <div class="form-group full-width submit-btn-wrapper">
+                    <!-- se usa para activar la animación de carga -->
+                    <input type="checkbox" id="submit-trigger">
+                    <!-- Standard submit button that redirects to #success-modal due to action="#" -->
+                    <!-- In a real scenario, JS would handle the 'spinner' delay before changing location -->
+                    <!-- Animación de carga visual-->
+                    <button type="submit" class="submit-btn" onclick="document.getElementById('submit-trigger').checked = true; setTimeout(() => { window.location.hash = 'success-modal'; }, 800); return false;">
+                        <span class="btn-text">Enviar Consulta</span>
+                        <div class="spinner"></div>
+                    </button>
+                    <!-- Note on the mini onclick JS: As purely CSS form submit does not have delay before redirecting to #target, a small 800ms JS timer allows seeing the animated CSS spinner. If 100% CSS-only is strictly needed for the spinner to show while holding click, :active can be used. -->
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+        <footer class="main-footer">
+        <div class="footer-bottom" style="text-align: center; padding: 20px;">
+            <p>&copy; 2026 Wanderlust Turismo. Proyecto APU 2008.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('checkbox-theme');
+        themeToggle.addEventListener('change', (e) => {
+            if (e.target.checked) document.body.classList.add('dark-mode');
+            else document.body.classList.remove('dark-mode');
+        });
+    </script>
+    
+</body>
+</html>

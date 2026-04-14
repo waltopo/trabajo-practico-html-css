@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Euforia Turismo y Aventuras</title>
+    <link rel="stylesheet" href="css/turismo.css">
+    <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="turismo.html" class="logo">
+               <img src="imagenes/images.png" width="30" height="30" alt="Euforia-Turismo y Aventuras">Euforia-Turismo y Aventuras
+            </a>
+            <nav class="main-nav" aria-label="Navegación Principal">
+                <ul class="main-nav" aria-label="Navegación Principal">
+                    <li><a href="turismo.html">Inicio</a></li> <!-- mega menu -->
+                    <li>
+                        <a href="destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <div class="mega-menu" aria-label="Submenú de Destinos">
+                            <div class="mega-menu-column">
+                                <h3>Por Categoría</h3>
+                                <ul>
+                                    <li><a href="destinos.html#playa">Sol y Playa</a></li>
+                                    <li><a href="destinos.html#naturaleza">Naturaleza</a></li>
+                                    <li><a href="destinos.html#cultural">Cultural</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Regiones</h3>
+                                <ul>
+                                    <li><a href="#">Europa Clásica</a></li>
+                                    <li><a href="#">América Latina</a></li>
+                                    <li><a href="#">Sudeste Asiático</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="agencias.html">Agencias</a></li>
+                    <li><a href="precios.html">Precios</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+              <div class="theme-switch-wrapper"> <!-- switch de modo oscuro -->
+                <label class="theme-switch" for="checkbox-theme" aria-label="Cambiar modo oscuro">
+                    <input type="checkbox" id="checkbox-theme" />
+                    <div class="slider"></div>
+                </label>
+            </div>
+
+        </div>
+    </header>
+    <main>
+        <section class="blog-header">
+            <h1>Euforia  Chronicle</h1>
+            <p>Reportajes, guías y consejos de nuestros expertos para tu próximo viaje.</p>
+        </section>
+
+        <!-- Inputs tipo radio ocultosPermiten seleccionar categorías -->
+        <input type="radio" name="tag-filter" id="tag-todos" checked>
+        <input type="radio" name="tag-filter" id="tag-tips">
+        <input type="radio" name="tag-filter" id="tag-rutas">
+        <input type="radio" name="tag-filter" id="tag-cultura">
+
+        <div class="tags-filter"> <!-- Etiquetas para filtrar artículos -->
+            <label for="tag-todos">Todos</label>
+            <label for="tag-tips">Tips de Viaje</label>
+            <label for="tag-rutas">Rutas</label>
+            <label for="tag-cultura">Cultura</label>
+        </div>
+
+        <section class="newspaper-grid"> <!-- Grid de artículos -->
+            
+            <!-- contenedor independiente featured artículo principal destacado data-tag="rutas" categoria para filtrar scroll-reveal clase para animación al hacer scroll -->
+            <article class="article-card featured scroll-reveal" data-tag="rutas">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80" alt="Ruta 66">
+                <span class="article-meta">Rutas • 12 de Abril, 2026</span>
+                <h2>La Verdadera Experiencia del Roadtrip: 5.000 km a Través del Continente</h2>
+                <p>Descubre el arte de viajar sin prisa. Desde la elección del vehículo perfecto hasta las paradas menos conocidas que guardan los secretos mejor guardados. Emprender un viaje largo por carretera es una de las mayores experiencias que puede vivir un ser humano, conectando directamente con los paisajes y las culturas locales sin la intermediación de aeropuertos y prisas.</p>
+            </article>
+
+            <!-- Side Articles -->
+            <article class="article-card side-item scroll-reveal" data-tag="tips">
+                <img src="https://images.unsplash.com/photo-1483450388369-9ed95738483c?auto=format&fit=crop&w=600&q=80" alt="Maleta">
+                <span class="article-meta">Tips de Viaje • 10 de Abril</span>
+                <h2>Cómo Empacar como un Profesional Minimalista</h2>
+                <p>Aprende la técnica del enrollado y cómo elegir prendas versátiles para no facturar equipaje nunca más.</p>
+            </article>
+
+            <article class="article-card side-item scroll-reveal" data-tag="cultura">
+                <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80" alt="Festivales">
+                <span class="article-meta">Cultura • 8 de Abril</span>
+                <h2>Festividades Extrañas al Sur de Asia</h2>
+                <p>Un recorrido fotográfico por las celebraciones que no encontrarás en las guías tradicionales comunes.</p>
+            </article>
+
+            <!-- Bottom Articles -->
+            <article class="article-card bottom-item scroll-reveal" data-tag="rutas">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80" alt="Montaña">
+                <span class="article-meta">Rutas • 5 de Abril</span>
+                <h2>Los senderos perdidos de los Andes</h2>
+                <p>Trekking intenso para los que buscan un escape definitivo del ruido tecnológico diario.</p>
+            </article>
+
+            <article class="article-card bottom-item scroll-reveal" data-tag="tips">
+                <img src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?auto=format&fit=crop&w=600&q=80" alt="Café">
+                <span class="article-meta">Tips de Viaje • 1 de Abril</span>
+                <h2>Ahorrando en Capitales Europeas</h2>
+                <p>Comidas callejeras y días de entrada gratuita a museos: la guía del nómada digital urbano.</p>
+            </article>
+
+            <article class="article-card bottom-item scroll-reveal" data-tag="cultura">
+                <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80" alt="Museo">
+                <span class="article-meta">Cultura • 28 de Marzo</span>
+                <h2>Arte en las calles de París</h2>
+                <p>La cuna de la pintura también tiene paredes que cuentan historias de la época moderna.</p>
+            </article>
+
+        </section>
+
+        <!-- Comments Form and CSS Avatars -->
+        <section class="comments-section scroll-reveal">
+            <h2 style="font-family: var(--font-serif); margin-bottom: 20px;">Comentarios Recientes</h2>
+            
+            <div class="comment">
+                <!-- CSS Avatar without image -->
+                <div class="css-avatar">MR</div>
+                <div class="comment-content">
+                    <h4>Martín Rojas</h4>
+                    <p>Increíble el artículo sobre el roadtrip. Justo estoy planeando hacer algo similar el próximo verano por el sur. ¡Muy inspirador!</p>
+                </div>
+            </div>
+
+            <div class="comment">
+                <!-- CSS Avatar variant -->
+                <div class="css-avatar avatar-blue">LA</div>
+                <div class="comment-content">
+                    <h4>Lucía Álvarez</h4>
+                    <p>Totalmente de acuerdo con el minimalismo en la maleta. Desde que implementé eso en mis viajes, el nivel de estrés en aeropuertos bajó a cero.</p>
+                </div>
+            </div>
+
+            <div class="comment">
+                <!-- CSS Avatar variant -->
+                <div class="css-avatar avatar-green">CF</div>
+                <div class="comment-content">
+                    <h4>Carlos Fernández</h4>
+                    <p>¿Qué rutas en particular recomiendan para los Andes? Mencionan que es desafiante, pero me encantaría saber detalles de elevación.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+     <footer class="main-footer">
+        <div class="footer-content">
+
+    </footer>
+</body>
+</html>

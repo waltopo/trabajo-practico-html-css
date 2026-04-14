@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head class="main-head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agencia de Viajes Euforia</title>
+    <link rel="stylesheet" href="css/turismo.css">
+    <link rel="stylesheet" href="css/agencias.css">
+</head>
+
+<body>
+    <div class="container">
+            <a href="turismo.html" class="logo">
+               <img src="imagenes/images.png" width="30" height="30" alt="Euforia-Turismo y Aventuras">Euforia-Turismo y Aventuras
+            </a>
+            <nav class="main-nav" aria-label="Navegación Principal">
+                <ul class="main-nav" aria-label="Navegación Principal">
+                    <li><a href="turismo.html">Inicio</a></li> <!-- mega menu -->
+                    <li>
+                        <a href="destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <div class="mega-menu" aria-label="Submenú de Destinos">
+                            <div class="mega-menu-column">
+                                <h3>Por Categoría</h3>
+                                <ul>
+                                    <li><a href="destinos.html#playa">Sol y Playa</a></li>
+                                    <li><a href="destinos.html#naturaleza">Naturaleza</a></li>
+                                    <li><a href="destinos.html#cultural">Cultural</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Regiones</h3>
+                                <ul>
+                                    <li><a href="#">Europa Clásica</a></li>
+                                    <li><a href="#">América Latina</a></li>
+                                    <li><a href="#">Sudeste Asiático</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="agencias.html">Agencias</a></li>
+                    <li><a href="precios.html">Precios</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+              <div class="theme-switch-wrapper"> <!-- switch de modo oscuro -->
+                <label class="theme-switch" for="checkbox-theme" aria-label="Cambiar modo oscuro">
+                    <input type="checkbox" id="checkbox-theme" />
+                    <div class="slider"></div>
+                </label>
+            </div>
+
+        </div>
+        <main>
+            <section class="agencia-header">
+            <h1>Agencias de Viajes Asociadas</h1>
+            <p>Trabajamos con los mejores operadores turísticos para asegurar tu tranquilidad. Conoce sus perfiles, valora tu experiencia y elige tu favorita.</p>
+            </section>
+            <section class="agencia-grid">
+                <!-- agencia 1 -->
+                 <article class="flip-card" tabindex="0"> <!--Cada agencia es un <article> independientetabindex="0" permite navegar con teclado (accesibilidad)-->
+                <div class="flip-card-inner"> <!-- Contenedor para el efecto flip -->
+                    <div class ="flip-card-front"> <!-- Lado frontal con imagen y descripción breve -->
+                        <img src="imagenes/global tour.jpg" alt="Global Tour">
+                        <div class="flip-card-front-content">
+                        <h2>Global Tour</h2>
+                            <p>Especialistas en recorridos por Europa Central y tours fotográficos.</p>
+                        </div>
+                        <div class="rating-container"> <!-- Contenedor para el sistema de valoración -->
+                            <span>¡Valora esta agencia!</span>
+                            <div class="rating-system">
+                                <input type="radio" id="star5-1" name="rate1" value="5" /> <!-- Cada estrella es un radio  -->
+                                <label for="star5-1" title="5 estrellas"></label> <!-- representa visualmente la estrella -->
+                                <input type="radio" id="star4-1" name="rate1" value="4" />
+                                <label for="star4-1" title="4 estrellas"></label>
+                                <input type="radio" id="star3-1" name="rate1" value="3" />
+                                <label for="star3-1" title="3 estrellas"></label>
+                                <input type="radio" id="star2-1" name="rate1" value="2" />
+                                <label for="star2-1" title="2 estrellas"></label>
+                                <input type="radio" id="star1-1" name="rate1" value="1" />
+                                <label for="star1-1" title="1 estrella"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back"> <!-- Lado posterior con información detallada y contacto -->
+                        <h3>Global Tours</h3>
+                        <p>Fundada en 2010. Hemos ayudado a más de 10,000 viajeros a conocer el mundo.</p>
+                        <p><strong>Especialidad:</strong> Viajes Guiados</p> <!--resalte información importante-->
+                        <a href="contacto.html">Contactar</a>
+                    </div>
+                </div>
+            </article>
+             <!-- Agencia 2 -->
+            <article class="flip-card" tabindex="0">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="imagenes/aventura xtreme.jpg" alt="aventura xtreme">
+                        <div class="flip-card-front-content">
+                            <h3>Aventura Xtreme</h3>
+                            <p>Los mejores paquetes para deportes extremos y retiros en la naturaleza.</p>
+                        </div>
+                        <div class="rating-container">
+                            <span>¡Valora esta agencia!</span>
+                            <div class="rating-system">
+                                <input type="radio" id="star5-2" name="rate2" value="5" />
+                                <label for="star5-2" title="5 estrellas"></label>
+                                <input type="radio" id="star4-2" name="rate2" value="4" />
+                                <label for="star4-2" title="4 estrellas"></label>
+                                <input type="radio" id="star3-2" name="rate2" value="3" />
+                                <label for="star3-2" title="3 estrellas"></label>
+                                <input type="radio" id="star2-2" name="rate2" value="2" />
+                                <label for="star2-2" title="2 estrellas"></label>
+                                <input type="radio" id="star1-2" name="rate2" value="1" />
+                                <label for="star1-2" title="1 estrella"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Aventura Xtreme</h3>
+                        <p>Para aquellos que buscan adrenalina pura. Trekking, escalada y buceo.</p>
+                        <p><strong>Especialidad:</strong> Deportes Extremos</p>
+                        <a href="contacto.html">Contactar</a>
+                    </div>
+                </div>
+            </article>
+            <!-- Agencia 3 -->
+            <article class="flip-card" tabindex="0">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="imagenes/resort.jpg" alt="resort">
+                        <div class="flip-card-front-content">
+                            <h3>Resorts Luxury</h3>
+                            <p>Desconéctate en los resorts más exclusivos. Sol, playa y relajación total.</p>
+                        </div>
+                        <div class="rating-container">
+                            <span>¡Valora esta agencia!</span>
+                            <div class="rating-system">
+                                <input type="radio" id="star5-3" name="rate3" value="5" />
+                                <label for="star5-3" title="5 estrellas"></label>
+                                <input type="radio" id="star4-3" name="rate3" value="4" />
+                                <label for="star4-3" title="4 estrellas"></label>
+                                <input type="radio" id="star3-3" name="rate3" value="3" />
+                                <label for="star3-3" title="3 estrellas"></label>
+                                <input type="radio" id="star2-3" name="rate3" value="2" />
+                                <label for="star2-3" title="2 estrellas"></label>
+                                <input type="radio" id="star1-3" name="rate3" value="1" />
+                                <label for="star1-3" title="1 estrella"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Resorts Luxury</h3>
+                        <p>Viajes VIP. Transporte privado y las mejores suites en destinos caribeños y asiáticos.</p>
+                        <p><strong>Especialidad:</strong> Viajes de Lujo</p>
+                        <a href="contacto.html">Contactar</a>
+                    </div>
+                </div>
+            </article>
+            </section>
+        </main>
+        <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Acerca de Nosotros</h3>
+                <p>2026 Euforia Turismo y Aventuras es tu pasaporte al mundo. Hacemos que viajar sea fácil, accesible e inolvidable.</p>
+                <div class="social-links" style="margin-top: 20px;">
+                    <a href="#" class="social-link" aria-label="Facebook">Fb</a>
+                    <a href="#" class="social-link" aria-label="Instagram">Ig</a>
+                    <a href="#" class="social-link" aria-label="Twitter">Tw</a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>2026 Euforia Turismo y Aventuras</h3>
+                <p>Suscríbete para recibir ofertas y novedades exclusivas.</p>
+                <form action="#" class="newsletter-form">
+                    <input type="email" placeholder="Tu correo electrónico" required aria-label="Email">
+                    <button type="submit">Suscribir</button>
+                </form>
+            </div>
+
+            <div class="footer-col">
+                <h3>Nuestra Ubicación</h3>
+                <div class="map-container">
+                    <!-- OSM via iframe as example -->
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-65.29%2C-24.18%2C-65.27%2C-24.16&amp;layer=mapnik&amp;marker=-24.17%2C-65.28" 
+                        title="Mapa de ubicación">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Euforia Turismo y Aventuras. Todos los derechos reservados. Proyecto APU 2008.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JS Mínimo solo para el Dark Mode en todo el body
+        const themeToggle = document.getElementById('checkbox-theme');
+        themeToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        });
+    </script>
+        
+</body>
+</html>

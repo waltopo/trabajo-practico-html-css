@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euforia-Turismo y Aventuras</title>
+    <link rel="stylesheet" href="/trabajo-practico-html-y-css/css/turismo.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="/trabajo-practico-html-y-css/turismo.html" class="logo">
+                <!--la etiqueta img es para mostrar una imagen -->
+               <img src="/trabajo-practico-html-y-css/imagenes/images.png" width="30" height="30" alt="Euforia-Turismo y Aventuras">Euforia-Turismo y Aventuras
+            </a>
+            <nav class="main-nav" aria-label="Navegación Principal"> <!-- Define el menú principal del sitio --><!-- aria-label mejora la accesibilidad -->
+                <ul class="main-nav" aria-label="Navegación Principal"> <!--ul, li y a -->
+                    <li><a href="/trabajo-practico-html-y-css/turismo.html">Inicio</a></li> <!-- mega menu -->
+                    <li>
+                        <a href="/trabajo-practico-html-y-css/destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a> <!--Submenú desplegable con categorías y regiones-->       
+                        <div class="mega-menu" aria-label="Submenú de Destinos"> <!--Submenú desplegable con categorías y regiones-->
+                            <div class="mega-menu-column">
+                                <h3>Por Categoría</h3>
+                                <ul>
+                                    <li><a href="destinos.html#playa">Sol y Playa</a></li>
+                                    <li><a href="destinos.html#naturaleza">Naturaleza</a></li>
+                                    <li><a href="destinos.html#cultural">Cultural</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Regiones</h3>
+                                <ul>
+                                    <li><a href="#">Europa Clásica</a></li>
+                                    <li><a href="#">América Latina</a></li>
+                                    <li><a href="#">Sudeste Asiático</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="agencias.html">Agencias</a></li>
+                    <li><a href="precios.html">Precios</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+              <div class="theme-switch-wrapper"> <!-- switch de modo oscuro -->
+                <label class="theme-switch" for="checkbox-theme" aria-label="Cambiar modo oscuro">
+                    <input type="checkbox" id="checkbox-theme" /> <!-- checkbox para activar el modo oscuro -->
+                    <div class="slider"></div>
+                </label>
+            </div>
+
+        </div>
+    </header>
+    <main>
+        <section class="hero" aria-label="Bienvenida">
+            <!-- autoplay es para que el video se reproduzca automáticamente -->
+             <!-- loop es para que el video se repita continuamente -->
+                <!-- muted es para que el video se reproduzca sin sonido -->
+                    <!-- playsinline es para que el video se reproduzca en línea en dispositivos móviles -->
+                    <!-- poster es para mostrar una imagen de fondo mientras el video se carga o si no se puede reproducir -->
+            <video class="hero-video" autoplay loop muted playsinline poster="https://placehold.co/1920x1080/2A2A2A/FFF?text=Video+Poster">
+                <source src="videos/barco.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div> <!--Capa oscura para mejorar la visibilidad del texto -->
+            <div class="hero-content">
+                <h1>Descubre El Mundo</h1>
+                <p>Aventuras inolvidables te esperan a un clic de distancia.</p>
+                <a href="/trabajo-practico-html-y-css/destinos.html" class="hero-btn">Explorar Destinos</a>
+            </div>
+        </section>
+        <!-- cards-->
+        <section class="destinos" aria-labelledby="destinos-title">
+            <h2 id="destinos-title">Destinos Destacados</h2>
+            <div class="destinos-grid">
+                <!-- card 1-->
+                <article class="card" tabindex="0"> <!-- tabindex="0" para que la tarjeta sea accesible mediante teclado -->
+                    <div class="card-img"> 
+                        <img src="/trabajo-practico-html-y-css/imagenes/francia.jpg" alt="París, Francia">
+                    </div>
+                    <div class="card-content">
+                        <h3>París, Francia</h3>
+                        <p>La ciudad del amor y la luz, famosa por su arquitectura icónica, arte y cultura.</p>
+                        <a href="/trabajo-practico-html-y-css/imagenes/francia.jpg" class="card-btn">Ver Más</a>
+                    </div>
+                </article>
+                <!-- card 2-->
+                <article class="card" tabindex="0">
+                    <div class="card-img">
+                        <img src="/trabajo-practico-html-y-css/imagenes/dubai.jpg" alt="Dubái, Emiratos Árabes Unidos">
+                    </div>
+                    <div class="card-content">
+                        <h3>Dubái, Emiratos Árabes Unidos</h3>
+                        <p>Una ciudad moderna y lujosa, famosa por sus rascacielos, centros comerciales y experiencias de lujo.</p>
+                        <a href="/trabajo-practico-html-y-css/destinos.html#dubai" class="card-btn">Ver Más</a>
+                    </div>
+                </article>
+                <!-- card 3-->
+                <article class="card" tabindex="0">
+                    <div class="card-img">
+                        <img src="/trabajo-practico-html-y-css/imagenes/kioto.jpg" alt="Kioto, Japón">
+                    </div>
+                    <div class="card-content">
+                        <h3>Kioto, Japón</h3>
+                        <p>Una ciudad llena de historia y tradición, famosa por sus templos, jardines y cultura samurái.</p>
+                        <p>Templos ancestrales y hermosos jardines que invitan a la tranquilidad y meditación</p>
+                        <a href="destinos.html#kioto" class="card-btn">Ver Más</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- contador animado de visitas-->
+         <section class="stats-section" aria-label="Estadísticas de Visitas"> <!-- Muestra estadísticas-->
+            <h2>Visitas a Nuestros Destinos</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number"></span> <!-- Lugar donde se insertan números dinámicos (con JS o animación)-->
+                    <p>Visitantes Felices</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number tours"></span>
+                    <p>Tours Activos</p>
+                </div>
+                 <div class="stat-item">
+                 <span class="stat-number agencias"></span>
+                     <p>Agencias Asociadas</p>
+                </div>
+            </div>
+         </section>
+          <section class="testimonials" aria-labelledby="testimonios-title">
+            <h2 id="testimonios-title">Lo que dicen nuestros viajeros</h2>
+            
+            <div class="carousel-container">
+                <!-- CSS state keepers -->
+                <input type="radio" name="slider" id="slide1" checked> <!--Técnica para hacer un carrusel solo con CSS-->
+                <input type="radio" name="slider" id="slide2">
+                <input type="radio" name="slider" id="slide3">
+
+                <!-- Slides Container -->
+                <div class="carousel-slides"> <!-- contenedor de comentarios-->
+                    <div class="testimonial-slide">
+                        <p>"El mejor viaje de mi vida. La atención y los destinos recomendados fueron impecables."</p>
+                        <span class="testimonial-author">- María Gómez</span>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p>"Descubrí lugares mágicos que nunca pensé visitar. 100% recomendados."</p>
+                        <span class="testimonial-author">- Carlos López</span>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p>"Una experiencia sin preocupaciones, todo muy bien organizado y a excelente precio."</p>
+                        <span class="testimonial-author">- Sofía Martínez</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Dots -->
+                <div class="carousel-controls">
+                    <label for="slide1" aria-label="Ir al testimonio 1"></label>
+                    <label for="slide2" aria-label="Ir al testimonio 2"></label>
+                    <label for="slide3" aria-label="Ir al testimonio 3"></label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer"> <!-- Pie de página principal -->
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Acerca de Nosotros</h3>
+                <p>2026 Euforia Turismo y Aventuras es tu pasaporte al mundo. Hacemos que viajar sea fácil, accesible e inolvidable.</p>
+                <div class="social-links" style="margin-top: 20px;">
+                    <a href="#" class="social-link" aria-label="Facebook">Fb</a>
+                    <a href="#" class="social-link" aria-label="Instagram">Ig</a>
+                    <a href="#" class="social-link" aria-label="Twitter">Tw</a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>2026 Euforia Turismo y Aventuras</h3>
+                <p>Suscríbete para recibir ofertas y novedades exclusivas.</p>
+                <form action="#" class="newsletter-form"> <!-- Formulario de suscripción -->
+                    <input type="email" placeholder="Tu correo electrónico" required aria-label="Email">
+                    <button type="submit">Suscribir</button>
+                </form>
+            </div>
+
+            <div class="footer-col">
+                <h3>Nuestra Ubicación</h3>
+                <div class="map-container">
+                    <!-- OSM via iframe as example -->
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-65.29%2C-24.18%2C-65.27%2C-24.16&amp;layer=mapnik&amp;marker=-24.17%2C-65.28" 
+                        title="Mapa de ubicación"> <!-- Mapa de ubicación usando OpenStreetMap -->
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Euforia Turismo y Aventuras. Todos los derechos reservados. Proyecto APU 2008.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JS Mínimo solo para el Dark Mode en todo el body
+        const themeToggle = document.getElementById('checkbox-theme'); <!-- Selecciona el checkbox para el modo oscuro --> 
+        themeToggle.addEventListener('change', (e) => { 
+            if (e.target.checked) {
+                document.body.classList.add('dark-mode'); 
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        }); 
+    </script> <!-- Agrega clase para activar modo oscuro y desactiva  -->
+</body>
+</html>

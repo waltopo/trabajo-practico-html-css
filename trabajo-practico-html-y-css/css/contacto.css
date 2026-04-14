@@ -1,0 +1,229 @@
+/* CONTACT FORM SPECIFIC STYLES */
+/* Caja principal del formulario centrada y con diseño tipo card */
+.contact-section {
+  max-width: 800px;
+  margin: calc(var(--spacing-xl) + 80px) auto var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.contact-section h1 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.contact-section > p {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Formulario en dos columnas responsivo */
+.advanced-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+/* Campos que ocupan todo el ancho */
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--text-main);
+}
+/* Estilo general de inputs */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 12px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Efecto al hacer foco */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--secondary);
+}
+
+/* Pseudo-classes :valid and :invalid */
+/* Input inválido */
+.form-group input:not(:placeholder-shown):valid {
+  border-color: #10b981; /* Green */
+  background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" stroke="%2310b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 1.2rem;
+}
+
+.form-group input:not(:placeholder-shown):invalid {
+  border-color: var(--primary); /* Red/Accent */
+  background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" stroke="%23FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 1.2rem;
+  animation: shake 0.3s;
+}
+
+/* Mensaje oculto por defecto */
+.error-msg {
+  color: var(--primary);
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: none;
+}
+/* Se muestra solo si es inválido */
+.form-group input:not(:placeholder-shown):invalid ~ .error-msg {
+  display: block;
+}
+/* Hace vibrar el input cuando es inválido*/
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(5px); }
+  50% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+   /* Botón principal */
+.submit-btn {
+  padding: 15px 30px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+/* Spinner oculto inicialmente */
+.submit-btn-wrapper {
+  grid-column: span 2;
+  position: relative;
+}
+/* Se muestra cuando el checkbox está activo */
+#submit-trigger {
+  display: none;
+}
+
+/* The Spinner Animation */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+  display: none;
+}
+/* Efecto loading */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#submit-trigger:checked ~ .submit-btn .btn-text {
+  display: none;
+}
+#submit-trigger:checked ~ .submit-btn .spinner {
+  display: block;
+}
+
+/* Fondo oscuro del modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+/* Contenido del modal */
+.modal-content {
+  background: var(--surface-color);
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  transform: translateY(-50px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-width: 400px;
+}
+
+.modal-content h3 {
+  color: var(--primary);
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.modal-close {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--secondary);
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Se activa cuando la URL tiene #success-modal */
+#success-modal:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+#success-modal:target .modal-content {
+  transform: translateY(0);
+}
+/*Pasa a una sola columna y Mejora en celulares*/
+@media (max-width: 600px) {
+  .advanced-form {
+    grid-template-columns: 1fr;
+  }
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+  .submit-btn-wrapper {
+    grid-column: span 1;
+  }
+}
